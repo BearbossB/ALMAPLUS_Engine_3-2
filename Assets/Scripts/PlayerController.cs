@@ -2,7 +2,12 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
-    public float playerSpeed = 5f;
+    public float speed = 5f;
+    public bool isTouchTop;
+    public bool isTouchBottom;
+    public bool isTouchRight;
+    public bool isTouchLeft;
+
     public GameObject PlayerBullet;
     public float BulletSpeed;
 
@@ -31,6 +36,13 @@ public class PlayerController : MonoBehaviour
     //    }
     }
 
+    Animator anim;
+
+    void Awake()
+    {
+        anim = GetComponent<Animator>();
+    }
+
     void Update()
     {
         //float moveX = 0f;
@@ -45,10 +57,23 @@ public class PlayerController : MonoBehaviour
         //transform.position += move * playerSpeed * Time.deltaTime;
 
         float x = Input.GetAxisRaw("Horizontal");
-        float y = Input.GetAxisRaw("Vertical");
+        if ((isTouchRight && x == 1) || (isTouchLeft && x == -1))
+            x = 0;
 
-        Vector3 direction = new Vector3(x, y, 0);
-        transform.position += direction.normalized * playerSpeed * Time.deltaTime;
+        float y = Input.GetAxisRaw("Vertical");
+        if ((isTouchTop && y == 1) || (isTouchBottom && y == -1))
+            y = 0;
+
+        Vector3 curPos = transform.position;
+        Vector3 nextPos = new Vector3(x, y, 0) * speed * Time.deltaTime;
+
+        transform.position = curPos + nextPos;
+
+
+        if (Input.GetButtonDown("Horizontal") ||
+            Input.GetButtonUp("Horizontal")){
+            anim.SetInteger("Input", (int)x); 
+        }
 
         if (Input.GetKeyDown(KeyCode.Space))
         {
@@ -61,6 +86,49 @@ public class PlayerController : MonoBehaviour
                 Bullet.GetComponent<Rigidbody2D>().AddForce(Vector2.up*BulletSpeed);
             }
           
+        }
+    }
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if(collision.gameObject.tag == "Border")
+        {
+            switch (collision.gameObject.name)
+            {
+                case "Top":
+                    isTouchTop = true;
+                    break;
+                case "Bottom":
+                    isTouchBottom = true;
+                    break;
+                case "Right":
+                    isTouchRight = true;
+                    break;
+                case "Left":
+                    isTouchLeft = true;
+                    break;
+            }
+        }
+    }
+
+    void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.gameObject.tag == "Border")
+        {
+            switch (collision.gameObject.name)
+            {
+                case "Top":
+                    isTouchTop = false;
+                    break;
+                case "Bottom":
+                    isTouchBottom = false;
+                    break;
+                case "Right":
+                    isTouchRight = false;
+                    break;
+                case "Left":
+                    isTouchLeft = false;
+                    break;
+            }
         }
     }
 }

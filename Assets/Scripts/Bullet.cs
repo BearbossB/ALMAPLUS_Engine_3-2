@@ -2,19 +2,11 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-    void Start()
+    public int dmg;
+
+    void OnTriggerEnter2D(Collider2D collision)
     {
-        Invoke("DestroySelf", 2.0f);
+        if (collision.gameObject.tag == "BorderBullet")
+            Destroy(gameObject);
     }
-
-    void Update()
-    {
-
-    }
-
-    void DestroySelf()
-    {
-        Destroy(gameObject);
-    }
-
 }

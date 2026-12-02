@@ -2,59 +2,49 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    void Start()
-    {
- 
-    }
-
-    void Update()
-    {
-        
-    }
-
-    float health = 50.0f;
-
     public float speed;
-    public float Health
+    public int Health;
+    public Sprite[] sprites;
+
+    public GameObject EnemyBullet;
+    public float BulletSpeed;
+
+    SpriteRenderer spriteRenderer;
+    Rigidbody2D rigid;
+
+    void Awake()
     {
-        get { return health; }
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        rigid = GetComponent<Rigidbody2D>();
+        rigid.linearVelocity = Vector2.down * speed;
     }
 
-    void TakeDamage(int value)
+    void OnHit(int dmg)
     {
-        health -= value;
-        if (health <= 0)
+        Health -= dmg;
+        spriteRenderer.sprite = sprites[1];
+        Invoke("ReturnSprite", 0.1f);
+
+        if (Health <= 0)
         {
-            Die();
+            Destroy(gameObject);
         }
     }
 
-    public void TakeDamage(float ratio)
+    void ReturnSprite()
     {
-        health -= (int)(health * ratio);
-        if (health <= 0)
-        {
-            Die();
+        spriteRenderer.sprite = sprites[0];
+    }
+
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.tag == "BorderBullet")
+            Destroy(gameObject);
+        else if (collision.gameObject.tag == "PlayerBullet")
+        { Bullet bullet = collision.gameObject.GetComponent<Bullet>();
+            OnHit(bullet.dmg);
+
+            Destroy(collision.gameObject);
         }
-    }
-
-    void Die()
-    {
-        //EventManager.RunEnemyDieEvent();
-        Destroy(this.gameObject);
-    }
-
-    public void OnCollisionEnter2D(Collision2D coll)
-    {
-        if (coll.gameObject.CompareTag("Bullet"))
-        {
-            TakeDamage(10);
-            coll.gameObject.SetActive(false);
-        }
-    }
-
-    public virtual void Move()
-    {
-
     }
 }
