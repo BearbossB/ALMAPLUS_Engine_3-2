@@ -25,20 +25,12 @@ public class Player : MonoBehaviour
         Destroy(this.gameObject);
     }
 
-    public void OnCollisionEnter2D(Collision2D collision)
+    void OnTriggerEnter2D(Collider2D collision)
     {
-        TakeDamage(20);
-        Destroy(collision.gameObject);
-    }
-
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        if (collision.CompareTag("Enemy"))
+        {
+            TakeDamage(20);
+            Destroy(collision.gameObject);
+        }
     }
 }

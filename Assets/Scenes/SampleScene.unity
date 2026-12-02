@@ -335,7 +335,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 158348451}
-  m_BodyType: 1
+  m_BodyType: 0
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
@@ -353,7 +353,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!70 &158348456
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -388,7 +388,7 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.002451986, y: -0.0046971934}
+  m_Offset: {x: 0, y: 0}
   m_Size: {x: 0.5831333, y: 0.9906057}
   m_Direction: 0
 --- !u!114 &158348457
@@ -437,7 +437,7 @@ GameObject:
   - component: {fileID: 200213094}
   - component: {fileID: 200213096}
   m_Layer: 0
-  m_Name: Collider(left)
+  m_Name: Right
   m_TagString: Border
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1097,6 +1097,8 @@ MonoBehaviour:
   speed: 0
   Health: 0
   sprites: []
+  EnemyBullet: {fileID: 0}
+  BulletSpeed: 0
 --- !u!50 &1085864862
 Rigidbody2D:
   serializedVersion: 5
@@ -1368,7 +1370,7 @@ GameObject:
   - component: {fileID: 1327551704}
   - component: {fileID: 1327551706}
   m_Layer: 0
-  m_Name: Collider(right)
+  m_Name: Left
   m_TagString: Border
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1474,7 +1476,7 @@ GameObject:
   - component: {fileID: 1432534027}
   - component: {fileID: 1432534029}
   m_Layer: 0
-  m_Name: Collider(up)
+  m_Name: Top
   m_TagString: Border
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2027,7 +2029,7 @@ GameObject:
   - component: {fileID: 1942703316}
   - component: {fileID: 1942703317}
   m_Layer: 0
-  m_Name: Collider(down)
+  m_Name: Bottom
   m_TagString: Border
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -22,8 +22,8 @@ public class GameManager : MonoBehaviour
 
     void SpawnEnemy()
     {
-        int ranEnemy = Random.Range(0, 3);
-        int ranPoint = Random.Range(0, 5);
+        int ranEnemy = Random.Range(0, enemyObjs.Length);
+        int ranPoint = Random.Range(0, spawnPoints.Length);
         Instantiate(enemyObjs[ranEnemy],
                    spawnPoints[ranEnemy].position,
                    spawnPoints[ranPoint].rotation);
